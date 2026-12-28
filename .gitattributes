@@ -1,0 +1,5 @@
+* text=auto eol=lf
+typescript/generated.ts linguist-generated=true
+lua/steamworks/generated.lua linguist-generated=true
+lua/steamworks/types.lua linguist-generated=true
+abi/*.json linguist-generated=true

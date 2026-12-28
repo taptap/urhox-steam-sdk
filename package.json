@@ -1,0 +1,11 @@
+{
+  "name": "urhox-steamworks",
+  "version": "0.1.0",
+  "description": "Steamworks SDK for trusted UrhoX desktop games",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": "./typescript/index.ts",
+  "types": "./typescript/index.ts",
+  "scripts": { "typecheck": "tsc -p tsconfig.json" }
+}

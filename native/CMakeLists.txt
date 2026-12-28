@@ -1,0 +1,26 @@
+# UrhoX Steamworks
+# Copyright (c) TapTap.
+# SPDX-License-Identifier: MIT
+
+cmake_minimum_required(VERSION 3.18)
+project(UrhoXSteamAdapter LANGUAGES CXX)
+if(NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+    message(FATAL_ERROR "The measured ABI is Win64 only")
+endif()
+set(STEAMWORKS_SDK "" CACHE PATH "Local Steamworks SDK 1.57 root")
+if(NOT EXISTS "${STEAMWORKS_SDK}/public/steam/steam_api_flat.h")
+    message(FATAL_ERROR "Set STEAMWORKS_SDK to the SDK root containing public/steam")
+endif()
+file(SHA256 "${STEAMWORKS_SDK}/public/steam/steam_api.json" metadata)
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/../abi/win64.json" layouts)
+string(FIND "${layouts}" "${metadata}" match)
+if(match EQUAL -1)
+    message(FATAL_ERROR "Steamworks metadata differs from the checked layouts")
+endif()
+add_library(urhox_steam SHARED adapter.cpp)
+target_compile_features(urhox_steam PRIVATE cxx_std_17)
+target_include_directories(urhox_steam PRIVATE "${STEAMWORKS_SDK}/public")
+target_link_libraries(urhox_steam PRIVATE "${STEAMWORKS_SDK}/redistributable_bin/win64/steam_api64.lib")
+if(MSVC)
+    target_compile_options(urhox_steam PRIVATE /source-charset:.1252)
+endif()
